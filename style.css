@@ -1,0 +1,225 @@
+/* 1. CSS Variables - Konsistensi palet warna mewah */
+:root {
+    --gold-main: #bf953f;
+    --gold-light: #fcf6ba;
+    --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    --dark-bg: #050505;
+    --card-bg: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    --gold-glow: rgba(191, 149, 63, 0.3);
+}
+
+/* 2. Base Setup */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--dark-bg);
+    color: #e2e8f0;
+    /* Gradient radial diperhalus agar tidak terlalu kontras */
+    background-image: radial-gradient(circle at 50% -20%, #222, #050505);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-luxury {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-tech {
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* 3. Gold Text Effect */
+.gold-gradient-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* filter drop-shadow diperkuat untuk depth */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* 4. Transform 3D - Kartu Member */
+.card-container {
+    perspective: 1200px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    /* Sedikit lebih tajam agar modern */
+    padding: 28px;
+    /* Border dibuat semi-transparan agar blending */
+    border: 1px solid rgba(191, 149, 63, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.card-front {
+    background: var(--card-bg);
+}
+
+.card-back {
+    background: var(--card-bg);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 5. Custom Badge Stars Member */
+#badgeTier {
+    color: var(--gold-light) !important;
+    border: 1px solid var(--gold-main) !important;
+    background: rgba(191, 149, 63, 0.15);
+    box-shadow: 0 0 15px var(--gold-glow);
+    text-shadow: 0 0 5px rgba(252, 246, 186, 0.6);
+    font-weight: 700;
+}
+
+/* 6. Animasi - Shimmer diperhalus */
+.shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    /* Gradient shimmer dibuat miring 45 derajat agar natural */
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    animation: shine 5s infinite;
+}
+
+@keyframes shine {
+    100% {
+        left: 150%;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 7. Input & Search - Fokus pada User Experience */
+input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px);
+    color: white;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+input:focus {
+    border-color: var(--gold-main) !important;
+    box-shadow: 0 0 25px rgba(191, 149, 63, 0.3);
+    outline: none;
+    transform: translateY(-2px);
+    /* Efek melayang saat fokus */
+}
+
+/* 8. Tabel Database - Header & Row Hover */
+.status-gold-text {
+    color: #fbbf24;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 12px rgba(191, 149, 63, 0.6);
+}
+
+table {
+    border-spacing: 0;
+    width: 100%;
+}
+
+thead {
+    /* Header tabel sedikit lebih terang agar terbaca */
+    background: rgba(191, 149, 63, 0.12);
+}
+
+th {
+    color: var(--gold-light) !important;
+    letter-spacing: 0.15em;
+    padding: 1.25rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+tr:hover {
+    background: rgba(191, 149, 63, 0.08);
+    transform: scale(1.005);
+    /* Sedikit zoom saat hover row */
+}
+
+/* 9. Interactive Elements - Button Pop */
+button {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* 10. Logo Styling - Efek Mengkilap */
+img.main-logo,
+img.card-logo {
+    filter: drop-shadow(0 0 8px var(--gold-glow));
+    transition: transform 0.5s ease;
+}
+
+img:hover {
+    transform: rotate(2deg) scale(1.05);
+}
+
+/* 11. Custom Scrollbar - Minimalis Gold */
+::-webkit-scrollbar {
+    width: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #222, var(--gold-main), #222);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-light);
+}
