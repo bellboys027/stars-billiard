@@ -103,7 +103,8 @@
             }
         }
 
-        input {
+        input,
+        select {
             background: rgba(255, 255, 255, 0.05) !important;
             border: 1px solid rgba(255, 255, 255, 0.1) !important;
             backdrop-filter: blur(10px);
@@ -111,7 +112,8 @@
             transition: all 0.3s ease;
         }
 
-        input:focus {
+        input:focus,
+        select:focus {
             border-color: #bf953f !important;
             box-shadow: 0 0 15px rgba(191, 149, 63, 0.2);
         }
@@ -185,12 +187,21 @@
                             <input type="number" id="inputWA" oninput="liveUpdate()"
                                 class="w-full px-5 py-4 rounded-xl outline-none" placeholder="08...">
                         </div>
+
+                        <div class="group">
+                            <label
+                                class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-2 block">Initial
+                                Deposit Saldo (Rp)</label>
+                            <input type="number" id="inputDeposit" oninput="liveUpdate()"
+                                class="w-full px-5 py-4 rounded-xl outline-none" placeholder="Contoh: 200000">
+                        </div>
+
                         <div class="group">
                             <label class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-2 block">Tier
-                                (Monthly)</label>
+                                (Yearly)</label>
                             <div
                                 class="w-full px-5 py-4 rounded-xl text-yellow-500 font-bold border border-yellow-900/30 bg-yellow-900/10 font-tech tracking-wider text-sm uppercase">
-                                Stars Member</div>
+                                Stars VIP Member</div>
                         </div>
                     </div>
 
@@ -205,22 +216,30 @@
                             <div class="flex justify-between items-start">
                                 <img src="logo.png" alt="Logo" class="h-8 w-auto">
                                 <div id="badgeTier"
-                                    class="px-3 py-1 rounded-full border text-[9px] font-tech tracking-tighter uppercase">
-                                    Stars Member</div>
+                                    class="px-3 py-1 rounded-full border border-yellow-600/50 text-yellow-500 text-[9px] font-tech tracking-tighter uppercase">
+                                    Stars VIP 1 Year</div>
                             </div>
-                            <div class="mt-12">
+                            <div class="mt-6">
                                 <p class="text-[9px] text-zinc-500 uppercase tracking-[0.2em] mb-1 font-bold">Name</p>
                                 <h2 id="cardNama" class="text-2xl font-bold tracking-tight uppercase truncate italic">
                                     MEMBER NAME</h2>
+                                <p class="text-[10px] font-tech text-yellow-600 mt-1 tracking-wide uppercase">Meja -50%
+                                    | Makanan -20%</p>
+
+                                <div
+                                    class="mt-3 bg-yellow-600/10 border border-yellow-600/20 rounded-lg px-3 py-1.5 inline-block">
+                                    <p class="text-[8px] text-zinc-400 uppercase tracking-wider">Active Balance</p>
+                                    <p id="cardSaldo" class="font-tech text-xs font-bold text-yellow-500">Rp 0</p>
+                                </div>
                             </div>
-                            <div class="mt-auto flex justify-between items-end border-t border-zinc-800/50 pt-4">
+                            <div class="mt-auto flex justify-between items-end border-t border-zinc-800/50 pt-3">
                                 <div>
                                     <p class="text-[8px] text-zinc-500 uppercase font-bold">ID</p>
                                     <p id="cardID" class="font-tech text-sm text-zinc-300">STB-2026-XXXX</p>
                                 </div>
                                 <div class="text-right">
                                     <p class="text-[8px] text-zinc-500 uppercase font-bold">Since</p>
-                                    <p class="font-tech text-xs italic">May 2026</p>
+                                    <p class="font-tech text-xs italic text-zinc-300">May 2026</p>
                                 </div>
                             </div>
                         </div>
@@ -229,6 +248,85 @@
                             <p class="font-tech text-[10px] text-zinc-500 uppercase">Verification QR</p>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-12">
+                <h2 class="text-2xl font-luxury italic gold-gradient-text mb-6">Stars Integrated Cashier</h2>
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-zinc-900/30 border border-zinc-800/80 rounded-[2rem] p-8 backdrop-blur-md">
+
+                    <div class="space-y-6 lg:col-span-2">
+                        <div class="group">
+                            <label
+                                class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-2 block">Pilih
+                                Member Transaksi</label>
+                            <select id="selectKasirMember" onchange="pilihMemberKasir()"
+                                class="w-full px-5 py-4 rounded-xl outline-none text-sm text-white">
+                                <option value="">-- Pilih Member (Cash/Non-Member) --</option>
+                            </select>
+                        </div>
+
+                        <div class="group">
+                            <label
+                                class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-2 block">Billing
+                                Meja (Normal)</label>
+                            <input type="number" id="inputHargaMeja" oninput="hitungPotongan()"
+                                class="w-full px-5 py-4 rounded-xl outline-none text-sm"
+                                placeholder="Nominal Billing Meja, Misal: 100000">
+                        </div>
+
+                        <div class="group space-y-3">
+                            <label class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold block">Order
+                                Makanan & Minuman (Normal)</label>
+                            <div id="makananInputContainer" class="space-y-3">
+                                <input type="number" oninput="hitungPotongan()"
+                                    class="input-makanan w-full px-5 py-4 rounded-xl outline-none text-sm"
+                                    placeholder="Nominal Menu 1, Misal: 30000">
+                            </div>
+                            <button onclick="tambahInputMakanan()"
+                                class="px-4 py-2 mt-2 bg-zinc-800 hover:bg-zinc-700 text-yellow-500 border border-zinc-700 rounded-lg text-xs font-bold tracking-wider uppercase transition-all">
+                                + Tambah Menu Makanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-zinc-950/80 border border-zinc-800/50 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-center">
+                                <p class="text-[9px] text-zinc-400 uppercase tracking-widest mb-1">Saldo Member Terpilih
+                                </p>
+                                <h4 id="kasirInfoSaldo" class="text-md font-tech font-bold text-zinc-400">Rp 0</h4>
+                            </div>
+
+                            <div
+                                class="flex justify-between items-center text-xs text-zinc-400 border-b border-zinc-900 pb-2">
+                                <span>Potongan Meja (50%)</span>
+                                <span id="outputPotonganMeja" class="font-tech text-red-400 font-bold">- Rp 0</span>
+                            </div>
+                            <div
+                                class="flex justify-between items-center text-xs text-zinc-400 border-b border-zinc-900 pb-2">
+                                <span>Potongan Makanan (20%)</span>
+                                <span id="outputPotonganMakanan" class="font-tech text-red-400 font-bold">- Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mb-1">Total
+                                    Wajib Bayar</p>
+                                <h3 id="outputGrandTotal"
+                                    class="text-3xl font-tech font-black text-yellow-500 tracking-tight">Rp 0</h3>
+                            </div>
+
+                            <button onclick="prosesPotongSaldo()" id="btnPotongSaldo" disabled
+                                class="w-full py-3 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-500 font-bold text-xs tracking-widest uppercase transition-all font-tech">
+                                Potong Saldo Member
+                            </button>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -248,18 +346,18 @@
                     class="bg-zinc-900/50 border border-zinc-800 rounded-3xl overflow-hidden backdrop-blur-md shadow-2xl">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
-
-                            <head
+                            <thead
                                 class="bg-zinc-800/50 text-[10px] uppercase tracking-widest text-zinc-500 font-bold font-tech">
                                 <tr>
                                     <th class="px-6 py-4">ID</th>
                                     <th class="px-6 py-4">Name</th>
                                     <th class="px-6 py-4">WhatsApp</th>
+                                    <th class="px-6 py-4">Saldo</th>
                                     <th class="px-6 py-4 text-center">Status</th>
                                     <th class="px-6 py-4 text-center">Expiry</th>
                                     <th class="px-6 py-4 text-right">Actions</th>
                                 </tr>
-                            </head>
+                            </thead>
                             <tbody id="memberTableBody" class="text-sm"></tbody>
                         </table>
                     </div>
@@ -269,9 +367,9 @@
     </div>
 
     <script>
-        // Password Admin sudah diganti di sini
         const ADMIN_PASSWORD = "admin123456";
         let members = JSON.parse(localStorage.getItem('stars_members')) || [];
+        let currentGrandTotal = 0; // Menyimpan total tagihan bersih kasir aktif
 
         function checkLogin() {
             const passInput = document.getElementById('adminPassword').value;
@@ -290,6 +388,7 @@
                 loginArea.style.display = 'none';
                 mainContent.style.display = 'block';
                 renderTable();
+                updateKasirDropdown(); // Perbarui list pilihan member di kasir
             } else {
                 loginArea.style.display = 'flex';
                 mainContent.style.display = 'none';
@@ -303,7 +402,10 @@
 
         function liveUpdate() {
             const nama = document.getElementById('inputNama').value || "MEMBER NAME";
+            const saldoInput = parseFloat(document.getElementById('inputDeposit').value) || 0;
+
             document.getElementById('cardNama').innerText = nama;
+            document.getElementById('cardSaldo').innerText = "Rp " + saldoInput.toLocaleString('id-ID');
         }
 
         function renderTable() {
@@ -326,11 +428,15 @@
                     expiryHtml = `<span class="text-zinc-400 font-tech text-xs">${diffDays} Hari</span>`;
                 }
 
+                // Ambil nilai saldo bawaan jika belum diatur
+                const saldoMember = m.saldo !== undefined ? m.saldo : 0;
+
                 tableBody.innerHTML += `
                     <tr class="border-t border-zinc-800/50 hover:bg-zinc-800/20 transition-all text-white">
                         <td class="px-6 py-4 font-tech text-xs text-yellow-600">${m.id}</td>
                         <td class="px-6 py-4 font-bold uppercase">${m.nama}</td>
                         <td class="px-6 py-4 text-zinc-500">${m.wa}</td>
+                        <td class="px-6 py-4 text-yellow-500 font-tech font-bold">Rp ${saldoMember.toLocaleString('id-ID')}</td>
                         <td class="px-6 py-4 text-center">${statusHtml}</td>
                         <td class="px-6 py-4 text-center">${expiryHtml}</td>
                         <td class="px-6 py-4 text-right">
@@ -338,6 +444,42 @@
                         </td>
                     </tr>`;
             });
+        }
+
+        function updateKasirDropdown() {
+            const select = document.getElementById('selectKasirMember');
+            if (!select) return;
+
+            select.innerHTML = '<option value="">-- Pilih Member (Cash/Non-Member) --</option>';
+            members.forEach((m, index) => {
+                const saldo = m.saldo !== undefined ? m.saldo : 0;
+                select.innerHTML += `<option value="${index}">${m.id} - ${m.nama.toUpperCase()} (Saldo: Rp ${saldo.toLocaleString('id-ID')})</option>`;
+            });
+        }
+
+        function pilihMemberKasir() {
+            const select = document.getElementById('selectKasirMember');
+            const btn = document.getElementById('btnPotongSaldo');
+            const infoSaldo = document.getElementById('kasirInfoSaldo');
+
+            if (select.value === "") {
+                btn.disabled = true;
+                btn.className = "w-full py-3 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-500 font-bold text-xs tracking-widest uppercase font-tech";
+                infoSaldo.innerText = "Rp 0";
+                infoSaldo.className = "text-md font-tech font-bold text-zinc-400";
+                return;
+            }
+
+            const memberIndex = parseInt(select.value);
+            const memberSelected = members[memberIndex];
+            const saldo = memberSelected.saldo !== undefined ? memberSelected.saldo : 0;
+
+            infoSaldo.innerText = "Rp " + saldo.toLocaleString('id-ID');
+            infoSaldo.className = "text-md font-tech font-bold text-yellow-500";
+
+            // Aktifkan tombol potong saldo
+            btn.disabled = false;
+            btn.className = "w-full py-3 rounded-xl bg-gradient-to-r from-yellow-600 to-amber-700 text-black font-black text-xs tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all font-tech shadow-lg";
         }
 
         function searchMember() {
@@ -353,18 +495,22 @@
         function generateFinal() {
             const nama = document.getElementById('inputNama').value.trim();
             const wa = document.getElementById('inputWA').value.trim();
-            if (!nama || !wa) return alert("Fill all data!");
+            const deposit = parseFloat(document.getElementById('inputDeposit').value) || 0;
+
+            if (!nama || !wa) return alert("Fill all data Name and WhatsApp!");
 
             const now = new Date();
             const expiry = new Date();
-            expiry.setDate(now.getDate() + 30);
+            expiry.setDate(now.getDate() + 365);
 
             const generatedID = `STB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
             members.push({
                 id: generatedID,
                 nama: nama,
                 wa: wa,
-                tier: "STARS MEMBER",
+                saldo: deposit, // Menyimpan nilai deposit saldo ke objek database
+                tier: "STARS VIP MEMBER",
                 joinDate: now.toISOString(),
                 expiryDate: expiry.toISOString()
             });
@@ -377,9 +523,12 @@
             new QRCode(qrContainer, { text: `STARS|${nama}|${generatedID}`, width: 120, height: 120 });
 
             renderTable();
-            alert(`Member Added! Expired: ${expiry.toLocaleDateString('id-ID')}`);
+            updateKasirDropdown();
+            alert(`Member ${nama} Berhasil Didaftarkan dengan Saldo Awal: Rp ${deposit.toLocaleString('id-ID')}!`);
+
             document.getElementById('inputNama').value = "";
             document.getElementById('inputWA').value = "";
+            document.getElementById('inputDeposit').value = "";
             liveUpdate();
         }
 
@@ -388,6 +537,83 @@
                 members.splice(index, 1);
                 localStorage.setItem('stars_members', JSON.stringify(members));
                 renderTable();
+                updateKasirDropdown();
+            }
+        }
+
+        function tambahInputMakanan() {
+            const container = document.getElementById('makananInputContainer');
+            const nomorMenu = container.getElementsByTagName('input').length + 1;
+
+            const newInput = document.createElement('input');
+            newInput.type = 'number';
+            newInput.className = 'input-makanan w-full px-5 py-4 rounded-xl outline-none text-sm mt-2';
+            newInput.placeholder = `Nominal Menu ${nomorMenu}, Misal: 20000`;
+            newInput.oninput = hitungPotongan;
+
+            container.appendChild(newInput);
+        }
+
+        function hitungPotongan() {
+            const hargaMeja = parseFloat(document.getElementById('inputHargaMeja').value) || 0;
+
+            let totalHargaMakanan = 0;
+            const semuaInputMakanan = document.querySelectorAll('.input-makanan');
+            semuaInputMakanan.forEach(input => {
+                totalHargaMakanan += parseFloat(input.value) || 0;
+            });
+
+            const diskonMeja = hargaMeja * 0.50;
+            const diskonMakanan = totalHargaMakanan * 0.20;
+
+            const totalMejaBersih = hargaMeja - diskonMeja;
+            const totalMakananBersih = totalHargaMakanan - diskonMakanan;
+
+            currentGrandTotal = totalMejaBersih + totalMakananBersih;
+
+            document.getElementById('outputPotonganMeja').innerText = "- Rp " + diskonMeja.toLocaleString('id-ID');
+            document.getElementById('outputPotonganMakanan').innerText = "- Rp " + diskonMakanan.toLocaleString('id-ID');
+            document.getElementById('outputGrandTotal').innerText = "Rp " + currentGrandTotal.toLocaleString('id-ID');
+        }
+
+        // FUNGSI PROSES POTONG SALDO OTOMATIS KASIR
+        function prosesPotongSaldo() {
+            const select = document.getElementById('selectKasirMember');
+            if (select.value === "") return;
+
+            const memberIndex = parseInt(select.value);
+            const memberSelected = members[memberIndex];
+            const saldoSaatIni = memberSelected.saldo !== undefined ? memberSelected.saldo : 0;
+
+            if (currentGrandTotal === 0) {
+                alert("Masukkan transaksi billing terlebih dahulu!");
+                return;
+            }
+
+            if (saldoSaatIni < currentGrandTotal) {
+                alert(`Transaksi Gagal! Saldo member tidak mencukupi.\nTotal Tagihan: Rp ${currentGrandTotal.toLocaleString('id-ID')}\nSaldo Member: Rp ${saldoSaatIni.toLocaleString('id-ID')}`);
+                return;
+            }
+
+            if (confirm(`Eksekusi pembayaran senilai Rp ${currentGrandTotal.toLocaleString('id-ID')} dengan memotong saldo member ${memberSelected.nama.toUpperCase()}?`)) {
+                // Kurangi Saldo di array lokal
+                members[memberIndex].saldo = saldoSaatIni - currentGrandTotal;
+
+                // Simpan ke LocalStorage kembali
+                localStorage.setItem('stars_members', JSON.stringify(members));
+
+                // Reset Form Kasir
+                document.getElementById('inputHargaMeja').value = "";
+                const container = document.getElementById('makananInputContainer');
+                container.innerHTML = `<input type="number" oninput="hitungPotongan()" class="input-makanan w-full px-5 py-4 rounded-xl outline-none text-sm" placeholder="Nominal Menu 1, Misal: 30000">`;
+
+                // Refresh Semua Tampilan UI Komponen
+                hitungPotongan();
+                renderTable();
+                updateKasirDropdown();
+                pilihMemberKasir();
+
+                alert("Pembayaran Sukses! Saldo member berhasil dipotong.");
             }
         }
 

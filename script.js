@@ -1,5 +1,5 @@
-// Konfigurasi Password Admin
-const ADMIN_PASSWORD = "starsbilliard123";
+// Konfigurasi Password Admin (Otomatis diganti oleh Vercel saat build)
+const ADMIN_PASSWORD = "REPLACE_WITH_ADMIN_PASSWORD";
 
 // Ambil data member dari LocalStorage atau buat array kosong jika baru pertama kali
 let members = JSON.parse(localStorage.getItem('stars_members')) || [];
@@ -78,7 +78,7 @@ function searchMember() {
 }
 
 /**
- * 6. Fungsi Render Tabel (Dengan Logika Expiry 30 Hari)
+ * 6. Fungsi Render Tabel (Dengan Logika Expiry 365 Hari / 1 Tahun)
  */
 function renderTable() {
     const tableBody = document.getElementById('memberTableBody');
@@ -124,7 +124,7 @@ function renderTable() {
 }
 
 /**
- * 7. Fungsi Register Member (Set Expiry 30 Hari)
+ * 7. Fungsi Register Member (Set Expiry 365 Hari / 1 Tahun)
  */
 function generateFinal() {
     const nama = document.getElementById('inputNama').value.trim();
@@ -136,10 +136,10 @@ function generateFinal() {
         return;
     }
 
-    // Set Masa Aktif: Hari ini + 30 Hari
+    // Set Masa Aktif: Hari ini + 365 Hari (1 Tahun)
     const now = new Date();
     const expiry = new Date();
-    expiry.setDate(now.getDate() + 30);
+    expiry.setDate(now.getDate() + 365);
 
     const randomID = Math.floor(1000 + Math.random() * 9000);
     const finalID = `STB-2026-${randomID}`;
@@ -180,7 +180,7 @@ function generateFinal() {
         setTimeout(() => card.style.transform = "scale(1)", 200);
     }
 
-    alert(`Member ${nama} berhasil didaftarkan! Berlaku hingga: ${expiry.toLocaleDateString('id-ID')}`);
+    alert(`Member ${nama} berhasil didaftarkan! Berlaku selama 1 Tahun hingga: ${expiry.toLocaleDateString('id-ID')}`);
 
     document.getElementById('inputNama').value = "";
     document.getElementById('inputWA').value = "";
@@ -210,6 +210,27 @@ function exportExcel() {
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Members");
     XLSX.writeFile(workbook, "Database_Stars_Billiard_2026.xlsx");
+}
+
+/**
+ * 10. Fungsi Kasir Otomatis - Hitung Potongan Meja (50%) & Makanan (20%)
+ */
+function hitungPotongan() {
+    const hargaMeja = parseFloat(document.getElementById('inputHargaMeja').value) || 0;
+    const hargaMakanan = parseFloat(document.getElementById('inputHargaMakanan').value) || 0;
+
+    // Logika Potongan Harga (Meja diskon 50%, Makanan diskon 20%)
+    const diskonMeja = hargaMeja * 0.50;
+    const diskonMakanan = hargaMakanan * 0.20;
+
+    const totalMejaBersih = hargaMeja - diskonMeja;
+    const totalMakananBersih = hargaMakanan - diskonMakanan;
+    const grandTotal = totalMejaBersih + totalMakananBersih;
+
+    // Render hasil kalkulasi ke elemen teks UI (Gunakan format IDR Rupiah jika diperlukan)
+    document.getElementById('outputPotonganMeja').innerText = "Rp " + diskonMeja.toLocaleString('id-ID');
+    document.getElementById('outputPotonganMakanan').innerText = "Rp " + diskonMakanan.toLocaleString('id-ID');
+    document.getElementById('outputGrandTotal').innerText = "Rp " + grandTotal.toLocaleString('id-ID');
 }
 
 /**
